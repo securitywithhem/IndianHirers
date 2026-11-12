@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { EnterOnLoad, KenBurns, MaskLines } from "@/components/motion";
+import { EnterOnLoad, MaskLines } from "@/components/motion";
 import { ArchFrame, Crown } from "@/components/ornament";
 import { Band } from "@/components/shared/Band";
 import { ButtonLink } from "@/components/shared/ButtonLink";
@@ -10,7 +10,7 @@ import { home } from "@/content/home";
 const HEADING_ID = "home-hero-heading";
 
 /* The arch is 80% of the column (capped at 384px) below `lg`, and five of the
- * twelve columns of the 1280px shell from `lg`. */
+ * twelve columns of the 1280px shell from `lg`. It is square, like the photo. */
 const ARCH_SIZES = "(min-width: 1280px) 488px, (min-width: 1024px) 38vw, (min-width: 540px) 384px, 72vw";
 
 /**
@@ -70,22 +70,19 @@ export function HomeHero() {
       </div>
 
       <div className="mx-auto w-4/5 max-w-sm lg:col-span-5 lg:w-full lg:max-w-none">
-        {/* A square photograph in a 4:5 arch keeps the middle 80% of its width.
-            Centred on purpose: the stacked plates sit under the point of the
-            arch and the two front bowls are trimmed evenly at the edges. */}
-        <ArchFrame aspect="4/5" framed>
-          <KenBurns>
-            <Image
-              src={photograph.src}
-              alt={photograph.alt}
-              fill
-              priority
-              sizes={ARCH_SIZES}
-              placeholder={photograph.blurDataURL ? "blur" : "empty"}
-              blurDataURL={photograph.blurDataURL}
-              className="object-cover object-center"
-            />
-          </KenBurns>
+        {/* A square photograph in a square arch, shown whole and still: no
+            crop and no push-in, so every piece of the set stays in frame. */}
+        <ArchFrame aspect="1/1" framed>
+          <Image
+            src={photograph.src}
+            alt={photograph.alt}
+            fill
+            priority
+            sizes={ARCH_SIZES}
+            placeholder={photograph.blurDataURL ? "blur" : "empty"}
+            blurDataURL={photograph.blurDataURL}
+            className="object-cover object-center"
+          />
         </ArchFrame>
       </div>
     </Band>

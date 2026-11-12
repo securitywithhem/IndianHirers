@@ -86,11 +86,11 @@ KEEP = {
 COVERS = {
     "vintage": ("Silverware", "Ornate Silverware Still Life.png",
                 "Ornate silverware: engraved trays, a covered vessel and hammered bowls on a dark backdrop"),
-    "bone-china": ("Crockery", "WhatsApp Image 2026-07-20 at 00.12.22.jpeg",
-                   "Close detail of an emerald and gold bone china place setting"),
 }
 # Categories whose cover reuses an existing tile.
 COVER_FROM_TILE = {
+    # A whole set, not a close-up: the collection tile shows every piece.
+    "bone-china": "golden-rim",
     "melamine": "blue-rim",
     "glassware": "wine-glass",
     "wooden": "wooden-plates",

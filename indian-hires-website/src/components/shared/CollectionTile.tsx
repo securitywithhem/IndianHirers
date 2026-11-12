@@ -37,7 +37,8 @@ const DEFAULT_SIZES =
 /**
  * Arch tile for one collection: its hero photograph (or the crown placeholder
  * when it has none) in a mehrab frame, the title, the tagline and the derived
- * design count. The whole tile is a single link; it lifts on hover and focus
+ * design count. Every collection photograph is square, so the arch is square
+ * too and shows the whole photograph: no piece is cropped. The whole tile is a single link; it lifts on hover and focus
  * (`card-royal`) and the photograph zooms to 1.04 over 700ms — both off under
  * reduced motion.
  *
@@ -58,7 +59,7 @@ export function CollectionTile({ collection, headingLevel, sizes = DEFAULT_SIZES
         className,
       )}
     >
-      <ArchFrame aspect="3/4" framed>
+      <ArchFrame aspect="1/1" framed>
         {hero ? (
           <Image
             src={hero.src}
@@ -70,7 +71,7 @@ export function CollectionTile({ collection, headingLevel, sizes = DEFAULT_SIZES
             className="object-cover motion-safe:transition-transform motion-safe:duration-zoom motion-safe:ease-royal motion-safe:group-hover:scale-104 motion-safe:group-focus-visible:scale-104"
           />
         ) : (
-          <CrownPlaceholder aspect="3/4" className="h-full" />
+          <CrownPlaceholder aspect="1/1" className="h-full" />
         )}
       </ArchFrame>
       <div className="flex flex-col items-center gap-2">
