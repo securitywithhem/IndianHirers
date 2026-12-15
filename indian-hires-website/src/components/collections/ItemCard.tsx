@@ -25,10 +25,9 @@ export interface ItemCardProps {
   priority?: boolean;
 }
 
-/* Measured: the image box is the column minus the card's 1px borders. The
- * page gutter is fluid (15.5px + 1.143vw), hence the odd factors. */
+/* Column width less the card border, frame margins and inset. */
 export const ITEM_CARD_SIZES =
-  "(min-width: 1280px) 279px, (min-width: 1024px) calc(24.4vw - 34px), (min-width: 768px) calc(32.6vw - 28px), calc(48.9vw - 26px)";
+  "(min-width: 1280px) 245px, (min-width: 1024px) calc(24.4vw - 68px), (min-width: 768px) calc(32.6vw - 62px), calc(48.9vw - 52px)";
 
 export function itemTitleId(itemId: string): string {
   return `item-title-${itemId}`;
@@ -49,21 +48,19 @@ export function ItemCard({ item, copy, headingLevel, placeholder, href, onOpen, 
   const { image } = item;
 
   return (
-    <article className="card-royal group flex h-full flex-col rounded-card border border-hairline/40 bg-card text-card-foreground shadow-card">
-      {/* 4:3 below `md` (the owner's decision, R5): two cards a row on a phone, and
-          more of each card on the first screen. The photographs are square, so
-          `object-cover` trims their top and bottom there. Square from `md`. */}
-      <div className="relative aspect-[4/3] overflow-hidden rounded-t-card bg-muted md:aspect-square">
+    <article className="card-royal flex h-full flex-col rounded-card border border-hairline/40 bg-card text-card-foreground shadow-card">
+      <div className="collection-photo-frame mx-2 mt-2 shrink-0 md:mx-3 md:mt-3">
         {image ? (
           <Image
             src={image.src}
             alt={image.alt}
-            fill
+            width={image.width}
+            height={image.height}
             sizes={ITEM_CARD_SIZES}
             priority={priority}
             placeholder="blur"
             blurDataURL={image.blurDataURL}
-            className="object-cover motion-safe:transition-transform motion-safe:duration-zoom motion-safe:ease-royal motion-safe:group-hover:scale-104"
+            className="block size-full object-contain"
           />
         ) : (
           <>

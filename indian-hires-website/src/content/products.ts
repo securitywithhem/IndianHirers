@@ -88,12 +88,12 @@ export const productCategories: ProductCategory[] = [
     description:
       "Our finest service. Translucent bone china in gold-rimmed, patterned and plain white finishes — the range hotels reach for when the room has to look its best.",
     cover: {
-      src: "/images/products/bone-china/cover.webp",
-      alt: "Close detail of an emerald and gold bone china place setting",
-      width: 864,
-      height: 864,
+      src: "/images/products/bone-china/golden-rim.webp",
+      alt: "Bone china dinner plate, side plate and bowls with a woven gold rim",
+      width: 1200,
+      height: 1200,
       blurDataURL:
-        "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQABAAA4BaJQBdgBrV45wXsAD+qrOuyNxfACt29c0nX2UfRW9rUOmZoTikHXrertynsbKPn/ZY5LiY9sl4IwO3iJIwij5I0cNVxYbdTbeLgAAA",
+        "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQAgCdASoQABAAA4BaJZgCdAEQ1xXZmYKP0wAA/pjHgCYm4gTYAym/D84RarjvETPUaRGZkrOKepjn1f+RQ6XtKYBlijQrx2ZrrJCviBje+zYeux1aZduhX3GDkP5ztDlZ0Gj6ESnwM2KAEtWEAAAA",
     },
     products: [
       {

@@ -194,7 +194,7 @@ for (const width of [1280, 390]) {
       const image = document.querySelector("main article > div").getBoundingClientRect();
       return { columns: getComputedStyle(document.querySelector("main ul.grid")).gridTemplateColumns.split(" ").length, ratio: Math.round((image.width / image.height) * 100) / 100 };
     });
-    check(`${width} the grid is two columns on a phone and the photograph box is 4:3`, box.columns === 2 && Math.abs(box.ratio - 1.33) < 0.02, JSON.stringify(box));
+    check(`${width} the grid is two columns on a phone and the photograph box is square`, box.columns === 2 && Math.abs(box.ratio - 1) < 0.02, JSON.stringify(box));
     await page.locator("[data-quote-button]").focus();
   }
   await page.keyboard.press("Enter");

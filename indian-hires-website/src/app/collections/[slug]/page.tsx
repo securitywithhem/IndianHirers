@@ -161,7 +161,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
         <Stagger as="ul" className={`mt-10 md:mt-14 ${COLLECTION_TILE_GRID_CLASS}`}>
           {collectionsWithPhotograph.filter(isOther).map((other) => (
             <StaggerItem as="li" key={other.slug}>
-              <CollectionTile collection={other} headingLevel="h3" sizes={COLLECTION_TILE_SIZES} />
+              <CollectionTile collection={other} headingLevel="h3" showFullPhoto sizes={COLLECTION_TILE_SIZES} />
             </StaggerItem>
           ))}
         </Stagger>

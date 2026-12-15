@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { EnterOnLoad, KenBurns, MaskLines } from "@/components/motion";
-import { ArchFrame, Crown } from "@/components/ornament";
+import { EnterOnLoad, MaskLines } from "@/components/motion";
+import { Crown } from "@/components/ornament";
 import { Band } from "@/components/shared/Band";
 import { ButtonLink } from "@/components/shared/ButtonLink";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
@@ -9,13 +9,12 @@ import { home } from "@/content/home";
 
 const HEADING_ID = "home-hero-heading";
 
-/* The arch is 80% of the column (capped at 384px) below `lg`, and five of the
- * twelve columns of the 1280px shell from `lg`. */
-const ARCH_SIZES = "(min-width: 1280px) 488px, (min-width: 1024px) 38vw, (min-width: 540px) 384px, 72vw";
+const PHOTO_SIZES =
+  "(min-width: 1280px) 472px, (min-width: 1024px) 37vw, (min-width: 430px) 370px, calc(100vw - 54px)";
 
 /**
  * The maroon band the page opens on (Docs/UI_UX_V2.md §7.11 "Hero layout"):
- * copy and actions first, the photograph in a mehrab arch beside them from
+ * copy and actions first, the framed photograph beside them from
  * `lg` and under them below it. No text sits over the photograph. The `h1`
  * is the brand tagline.
  *
@@ -69,24 +68,18 @@ export function HomeHero() {
         </div>
       </div>
 
-      <div className="mx-auto w-4/5 max-w-sm lg:col-span-5 lg:w-full lg:max-w-none">
-        {/* A square photograph in a 4:5 arch keeps the middle 80% of its width.
-            Centred on purpose: the stacked plates sit under the point of the
-            arch and the two front bowls are trimmed evenly at the edges. */}
-        <ArchFrame aspect="4/5" framed>
-          <KenBurns>
-            <Image
-              src={photograph.src}
-              alt={photograph.alt}
-              fill
-              priority
-              sizes={ARCH_SIZES}
-              placeholder={photograph.blurDataURL ? "blur" : "empty"}
-              blurDataURL={photograph.blurDataURL}
-              className="object-cover object-center"
-            />
-          </KenBurns>
-        </ArchFrame>
+      <div className="mx-auto w-full max-w-sm rounded-card border border-hairline/50 p-1.5 sm:p-2 lg:col-span-5 lg:max-w-none">
+        <Image
+          src={photograph.src}
+          alt={photograph.alt}
+          width={photograph.width}
+          height={photograph.height}
+          priority
+          sizes={PHOTO_SIZES}
+          placeholder={photograph.blurDataURL ? "blur" : "empty"}
+          blurDataURL={photograph.blurDataURL}
+          className="block h-auto w-full rounded-sm"
+        />
       </div>
     </Band>
   );

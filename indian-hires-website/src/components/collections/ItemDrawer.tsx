@@ -80,16 +80,17 @@ export function ItemDrawer({ item, copy, newTabNote, placeholder, onClose, onExi
       </div>
 
       <div className="mx-auto w-2/3 shrink-0 md:w-full">
-        <div className="relative aspect-square overflow-hidden rounded-card border border-hairline/40 bg-muted">
+        <div className="collection-photo-frame">
           {image ? (
             <Image
               src={image.src}
               alt={image.alt}
-              fill
-              sizes="(min-width: 768px) 384px, 62vw"
+              width={image.width}
+              height={image.height}
+              sizes="(min-width: 768px) 374px, calc(65vw - 32px)"
               placeholder="blur"
               blurDataURL={image.blurDataURL}
-              className="object-cover"
+              className="block size-full object-contain"
             />
           ) : (
             placeholder

@@ -57,7 +57,7 @@ export interface HomeHero {
   primaryCta: WhatsAppCta;
   secondaryCta: CtaLink;
   /**
-   * The photograph in the hero's arch. Render THIS image — do not substitute
+   * The framed hero photograph. Render THIS image — do not substitute
    * a collection cover. It is never the image of a featured collection tile
    * (`home.featured.collections` is derived to exclude it), so no photograph
    * appears twice on the page.
@@ -172,20 +172,16 @@ export interface HomeContent {
 // ---------------------------------------------------------------------------
 
 /**
- * The catalogue item whose photograph is the hero: Golden Rim bone china,
- * 1184×1184 in the manifest — the largest bone china photograph in the
- * library, and not the cover of any collection. Its src, size and blur are
- * read from the manifest through the catalogue, not copied here.
- *
- * A 4:5 crop of a square photograph keeps 80% of its width: 947px here. No
- * photograph in the library reaches 1000px after that crop (the largest are
- * 1200px squares → 960px); the arch is at most 488 CSS px wide.
+ * The catalogue item whose photograph is the hero: Black Scallop bone china,
+ * 1086×1086 in the manifest, and not the cover of any collection. Its src,
+ * size and blur are read from the manifest through the catalogue, not copied
+ * here.
  */
-const HERO_ITEM_ID = "bone-china--golden-rim";
+const HERO_ITEM_ID = "bone-china--black-scallop";
 
 /** Written from the photograph. */
 const HERO_ALT =
-  "White bone china dinner plate, quarter plate, saucer and two bowls with a gold lattice border, on a dark cloth";
+  "White bone china dinner plate, quarter plate, cup and saucer and bowl with a black scallop border, beside a vase of white flowers";
 
 /** Used only if the hero item ever loses its photograph. */
 const HERO_BACKDROP: HeroImage = {

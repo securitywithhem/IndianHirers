@@ -30,11 +30,15 @@ export default function CollectionsPage() {
       <CollectionTabs current={null} />
 
       <Band tone="ivory" linen>
-        {/* Photographed collections as arch tiles; the rest as a text row — no blank tiles. */}
         <Stagger as="ul" className={COLLECTION_TILE_GRID_CLASS}>
           {collectionsWithPhotograph.map((collection) => (
             <StaggerItem as="li" key={collection.slug}>
-              <CollectionTile collection={collection} headingLevel="h2" sizes={COLLECTION_TILE_SIZES} />
+              <CollectionTile
+                collection={collection}
+                headingLevel="h2"
+                showFullPhoto
+                sizes={COLLECTION_TILE_SIZES}
+              />
             </StaggerItem>
           ))}
         </Stagger>
