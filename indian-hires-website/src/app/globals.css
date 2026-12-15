@@ -325,6 +325,10 @@
     @apply mx-auto w-full max-w-content px-gutter;
   }
 
+  .collection-photo-frame {
+    @apply aspect-square rounded-lg border border-hairline/60 p-1;
+  }
+
   /* Focus ring. Colour and offset follow the surface: maroon ring on ivory,
    * gold-300 ring inside `.theme-dark`. */
   .focus-ring {

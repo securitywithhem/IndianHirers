@@ -57,7 +57,7 @@ export interface HomeHero {
   primaryCta: WhatsAppCta;
   secondaryCta: CtaLink;
   /**
-   * The photograph in the hero's arch. Render THIS image — do not substitute
+   * The framed hero photograph. Render THIS image — do not substitute
    * a collection cover. It is never the image of a featured collection tile
    * (`home.featured.collections` is derived to exclude it), so no photograph
    * appears twice on the page.
@@ -176,10 +176,6 @@ export interface HomeContent {
  * 1086×1086 in the manifest, and not the cover of any collection. Its src,
  * size and blur are read from the manifest through the catalogue, not copied
  * here.
- *
- * The hero shows the square photograph whole in a square arch, so every piece
- * of the set is in frame (owner's request): the arch is at most 488 CSS px
- * wide, under half the photograph's width.
  */
 const HERO_ITEM_ID = "bone-china--black-scallop";
 
